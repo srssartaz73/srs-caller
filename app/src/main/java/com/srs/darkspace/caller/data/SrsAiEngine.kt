@@ -60,7 +60,7 @@ object SrsAiEngine {
             }
         }
 
-        val digitsMatch = Regex("\+?\d{6,14}").find(q)?.value
+        val digitsMatch = Regex("\\+?\\d{6,14}").find(q)?.value
 
         fun findTarget(queryLower: String): Pair<String, String>? {
             if (digitsMatch != null) {
@@ -70,8 +70,8 @@ object SrsAiEngine {
                 return cName to digitsMatch
             }
             val cleaned = queryLower
-                .replace(Regex("(call|karo|lagao|ko|sim\s*[12]|se|whatsapp|msg|message|pdf|banao|download|history|block|unblock|delete|clear|number|dikhao|info|ka|ki|ke|save|add)"), " ")
-                .replace(Regex("\s+"), " ")
+                .replace(Regex("(call|karo|lagao|ko|sim\\s*[12]|se|whatsapp|msg|message|pdf|banao|download|history|block|unblock|delete|clear|number|dikhao|info|ka|ki|ke|save|add)"), " ")
+                .replace(Regex("\\s+"), " ")
                 .trim()
             if (cleaned.length < 2) return null
             val cHit = contacts.firstOrNull { it.name.lowercase().contains(cleaned) }
@@ -148,7 +148,7 @@ object SrsAiEngine {
             if (digitsMatch != null) {
                 val suggestedName = q.replace(digitsMatch, "")
                     .replace(Regex("(?i)(save|add|contact|name|number|ko|karo|as)"), " ")
-                    .replace(Regex("\s+"), " ")
+                    .replace(Regex("\\s+"), " ")
                     .trim()
                 onSaveContact(digitsMatch, suggestedName)
                 return AiChatMessage(
