@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.SRSCaller" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#070709</item>
+        <item name="android:navigationBarColor">#070709</item>
+    </style>
+</resources>
